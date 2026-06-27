@@ -1,0 +1,3 @@
+package com.idat.clientes.controller;
+import com.idat.clientes.dto.ClienteDTO; import com.idat.clientes.service.ClienteService; import org.springframework.web.bind.annotation.*; import java.util.List;
+@RestController @RequestMapping("/api/clientes") public class ClienteController { private final ClienteService service; public ClienteController(ClienteService service){this.service=service;} @GetMapping public List<ClienteDTO> listar(){return service.listar();} @GetMapping("/{id}") public ClienteDTO buscar(@PathVariable Long id){return service.buscar(id);} @PostMapping public ClienteDTO guardar(@RequestBody ClienteDTO dto){return service.guardar(dto);} @DeleteMapping("/{id}") public void eliminar(@PathVariable Long id){service.eliminar(id);} }

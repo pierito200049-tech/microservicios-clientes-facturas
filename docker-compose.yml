@@ -1,0 +1,45 @@
+services:
+  mysql-clientes:
+    image: mysql:8.0
+    container_name: mysql-clientes
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: clientes_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - clientes_data:/var/lib/mysql
+      - ./sql/clientes.sql:/docker-entrypoint-initdb.d/clientes.sql
+  mysql-facturas:
+    image: mysql:8.0
+    container_name: mysql-facturas
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: facturas_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - facturas_data:/var/lib/mysql
+      - ./sql/facturas.sql:/docker-entrypoint-initdb.d/facturas.sql
+  cliente-service:
+    build: ./cliente-service
+    container_name: cliente-service
+    depends_on: [mysql-clientes]
+    ports: ["8081:8081"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-clientes:3306/clientes_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+  factura-service:
+    build: ./factura-service
+    container_name: factura-service
+    depends_on: [mysql-facturas, cliente-service]
+    ports: ["8082:8082"]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-facturas:3306/facturas_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      CLIENTE_SERVICE_URL: http://cliente-service:8081
+volumes:
+  clientes_data:
+  facturas_data:

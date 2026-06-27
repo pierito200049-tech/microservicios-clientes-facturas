@@ -1,0 +1,3 @@
+package com.idat.facturas.dto;
+import java.math.BigDecimal;
+public class FacturaDetalleDTO { private Long id; private String concepto; private BigDecimal monto; private String estado; private ClienteDTO cliente; public Long getId(){return id;} public void setId(Long id){this.id=id;} public String getConcepto(){return concepto;} public void setConcepto(String concepto){this.concepto=concepto;} public BigDecimal getMonto(){return monto;} public void setMonto(BigDecimal monto){this.monto=monto;} public String getEstado(){return estado;} public void setEstado(String estado){this.estado=estado;} public ClienteDTO getCliente(){return cliente;} public void setCliente(ClienteDTO cliente){this.cliente=cliente;} }
